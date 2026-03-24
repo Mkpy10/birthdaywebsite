@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY AAKIE 🤘</title>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Share+Tech+Mono&family=Cinzel+Decorative:wght@900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --red: #c0001a;
+    --dark-red: #7a0010;
+    --rust: #8b2500;
+    --cream: #d4c9a8;
+    --grey: #3a3a3a;
+    --dim: #1a1a1a;
+    --glitch-1: #ff003c;
+    --glitch-2: #00fff9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── SCANLINES ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* ── BLOOD DRIP HEADER ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, #3a0008 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, #1a0500 0%, transparent 50%),
+      var(--black);
+    padding: 2rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #hero .bg-korn-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(12vw, 22vw, 26vw);
+    color: rgba(192, 0, 26, 0.04);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .drip-container {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+
+  .drip {
+    width: 6px;
+    background: linear-gradient(to bottom, var(--red), var(--dark-red));
+    border-radius: 0 0 50% 50%;
+    animation: drip-fall linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes drip-fall {
+    0%   { height: 0; transform: translateY(-10px); opacity: 0; }
+    10%  { opacity: 0.9; }
+    85%  { opacity: 0.7; }
+    100% { height: 120px; transform: translateY(0px); opacity: 0; }
+  }
+
+  .subtitle-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    animation: fadeInUp 1s 0.3s both;
+  }
+
+  .main-name {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    line-height: 0.9;
+    color: var(--cream);
+    text-shadow:
+      0 0 30px rgba(192,0,26,0.6),
+      0 0 60px rgba(192,0,26,0.3),
+      4px 4px 0 var(--dark-red),
+      8px 8px 0 rgba(0,0,0,0.5);
+    animation: fadeInUp 1s 0.6s both, flicker 8s 2s infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  .main-name .big-a {
+    color: var(--red);
+    display: inline-block;
+    animation: pulse-a 2s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .main-name .big-a:hover { transform: scale(1.15) rotate(-3deg); }
+  .main-name .big-a:active { transform: scale(0.9); }
+
+  @keyframes pulse-a {
+    0%, 100% { text-shadow: 0 0 20px var(--red), 0 0 40px var(--red); }
+    50% { text-shadow: 0 0 40px var(--red), 0 0 80px var(--red), 0 0 120px var(--dark-red); }
+  }
+
+  .hbd-line {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3vw, 2.2rem);
+    letter-spacing: 0.12em;
+    color: var(--red);
+    margin-top: 1.2rem;
+    animation: fadeInUp 1s 0.9s both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(192,0,26,0.5);
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ── GLITCH SECTION ── */
+  .glitch-wrap {
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(180deg, var(--black) 0%, var(--dim) 50%, var(--black) 100%);
+  }
+
+  .glitch {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    position: relative;
+    display: inline-block;
+    color: var(--cream);
+    cursor: pointer;
+  }
+
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .glitch:hover::before {
+    color: var(--glitch-1);
+    animation: glitch-1 0.3s steps(4) infinite;
+    opacity: 0.8;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  }
+
+  .glitch:hover::after {
+    color: var(--glitch-2);
+    animation: glitch-2 0.3s steps(4) infinite;
+    opacity: 0.8;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  }
+
+  @keyframes glitch-1 {
+    0%   { transform: translateX(-4px) skewX(-2deg); }
+    25%  { transform: translateX(4px) skewX(2deg); }
+    50%  { transform: translateX(-2px); }
+    75%  { transform: translateX(6px) skewX(-1deg); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes glitch-2 {
+    0%   { transform: translateX(4px) skewX(2deg); }
+    25%  { transform: translateX(-6px); }
+    50%  { transform: translateX(3px) skewX(-3deg); }
+    75%  { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* ── SONG CARDS ── */
+  #songs {
+    padding: 4rem 2rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    color: var(--red);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--red), transparent);
+    margin: 0.8rem auto 0;
+  }
+
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .song-card {
+    background: linear-gradient(135deg, #110000 0%, #1a0500 50%, #0d0d0d 100%);
+    border: 1px solid var(--dark-red);
+    border-radius: 2px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .song-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(192,0,26,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .song-card:hover {
+    transform: translateY(-4px) skewY(-0.5deg);
+    border-color: var(--red);
+    box-shadow: 0 20px 40px rgba(192,0,26,0.2), inset 0 0 30px rgba(192,0,26,0.05);
+  }
+
+  .song-card:hover::before { opacity: 1; }
+
+  .song-number {
+    font-family: 'Metal Mania', cursive;
+    font-size: 4rem;
+    color: rgba(192,0,26,0.12);
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .song-title {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .song-album {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .song-note {
+    font-size: 0.85rem;
+    color: #8a8070;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .song-note em {
+    color: var(--cream);
+    font-style: normal;
+  }
+
+  .song-bars {
+    display: flex;
+    gap: 3px;
+    margin-top: 1.5rem;
+    align-items: flex-end;
+    height: 30px;
+  }
+
+  .bar {
+    width: 4px;
+    background: var(--red);
+    border-radius: 1px;
+    opacity: 0.6;
+    animation: bar-dance 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bar-dance {
+    0%   { height: 4px; }
+    100% { height: var(--h, 20px); }
+  }
+
+  /* ── MESSAGE SECTION ── */
+  #message {
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(122,0,16,0.15) 0%, transparent 70%),
+      var(--black);
+  }
+
+  .message-box {
+    max-width: 760px;
+    margin: 0 auto;
+    border: 1px solid rgba(192,0,26,0.3);
+    padding: 3.5rem;
+    position: relative;
+    background: rgba(10,0,0,0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .message-box::before,
+  .message-box::after {
+    content: '✦';
+    position: absolute;
+    color: var(--red);
+    font-size: 1.5rem;
+  }
+  .message-box::before { top: -0.8rem; left: 50%; transform: translateX(-50%); }
+  .message-box::after  { bottom: -0.8rem; left: 50%; transform: translateX(-50%); }
+
+  .corner { position: absolute; width: 20px; height: 20px; border-color: var(--red); border-style: solid; }
+  .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .message-text {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    line-height: 1.9;
+    color: var(--cream);
+  }
+
+  .message-text .highlight {
+    color: var(--red);
+    font-size: 1.1em;
+  }
+
+  .sig {
+    margin-top: 2rem;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.4rem;
+    color: rgba(192,0,26,0.7);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── FLAME CANDLES ── */
+  .candles-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+
+  .candle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .flame {
+    width: 16px;
+    height: 28px;
+    background: radial-gradient(ellipse at 50% 80%, #ff6600, #ffcc00, transparent 70%);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    animation: flicker-flame 1.2s ease-in-out infinite alternate;
+    filter: blur(0.5px);
+    position: relative;
+  }
+
+  .flame::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 16px;
+    background: radial-gradient(ellipse, #fff 0%, #ffee88 50%, transparent 80%);
+    border-radius: 50%;
+  }
+
+  @keyframes flicker-flame {
+    0%   { transform: scaleX(1) scaleY(1) rotate(-1deg); opacity: 0.9; }
+    25%  { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); }
+    50%  { transform: scaleX(1.1) scaleY(0.95) rotate(-0.5deg); }
+    75%  { transform: scaleX(0.9) scaleY(1.05) rotate(1deg); }
+    100% { transform: scaleX(1.05) scaleY(1) rotate(-2deg); opacity: 1; }
+  }
+
+  .candle-body {
+    width: 14px;
+    height: 60px;
+    background: linear-gradient(to right, #222, #c0001a 30%, #7a0010 70%, #111);
+    border-radius: 1px;
+    box-shadow: 0 0 10px rgba(192,0,26,0.4);
+  }
+
+  .candle.blown .flame { display: none; }
+  .candle.blown .candle-body { filter: brightness(0.5); }
+
+  /* ── KONAMI / EASTER EGG OVERLAY ── */
+  #egg-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.97);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeIn 0.4s ease;
+  }
+
+  #egg-overlay.active { display: flex; }
+
+  .egg-title {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: var(--red);
+    text-shadow: 0 0 40px var(--red);
+    animation: glitch-text 1s steps(2) infinite;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes glitch-text {
+    0%   { text-shadow: 4px 0 var(--glitch-2), -4px 0 var(--glitch-1), 0 0 40px var(--red); }
+    33%  { text-shadow: -4px 0 var(--glitch-2), 4px 0 var(--glitch-1), 0 0 40px var(--red); }
+    66%  { text-shadow: 0 0 var(--glitch-2), 0 0 var(--glitch-1), 0 0 40px var(--red); }
+    100% { text-shadow: 2px 0 var(--glitch-2), -2px 0 var(--glitch-1), 0 0 40px var(--red); }
+  }
+
+  .egg-text {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: var(--cream);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  .egg-close {
+    margin-top: 2.5rem;
+    background: none;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.2rem;
+    padding: 0.8rem 2.5rem;
+    cursor: pointer;
+    letter-spacing: 0.2em;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .egg-close:hover { background: var(--red); color: var(--black); }
+
+  /* ── SECRET LIES SECTION (hidden) ── */
+  #lies-section {
+    display: none;
+    padding: 5rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #0a0000, #1a0005, #050505);
+    border-top: 1px solid rgba(192,0,26,0.2);
+    animation: fadeIn 0.8s ease;
+  }
+
+  #lies-section.revealed { display: block; }
+
+  .lies-title {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    color: var(--red);
+    text-shadow: 0 0 20px var(--red);
+    margin-bottom: 1.5rem;
+  }
+
+  .lies-text {
+    max-width: 650px;
+    margin: 0 auto;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #9a8a6a;
+  }
+
+  .lies-text .korn-ref {
+    color: var(--cream);
+    font-size: 1.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(192,0,26,0.15);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(212, 201, 168, 0.25);
+  }
+
+  footer .korn-logo {
+    font-family: 'Metal Mania', cursive;
+    font-size: 2rem;
+    color: rgba(192,0,26,0.2);
+    display: block;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  footer .korn-logo:hover { color: rgba(192,0,26,0.6); }
+
+  /* ── KONAMI COUNTER (hidden) ── */
+  #konami-hint {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.6rem;
+    color: rgba(192,0,26,0.15);
+    letter-spacing: 0.15em;
+    pointer-events: none;
+    z-index: 9997;
+  }
+
+  /* ── CLICK SPARK ── */
+  .spark {
+    position: fixed;
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9996;
+    animation: spark-pop 0.5s ease-out forwards;
+  }
+
+  @keyframes spark-pop {
+    0%   { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ── HELMET EASTER EGG ── */
+  #helmet-secret {
+    opacity: 0;
+    transition: opacity 1s;
+    pointer-events: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 9995;
+    font-family: 'Metal Mania', cursive;
+    font-size: 5rem;
+    color: var(--red);
+    text-shadow: 0 0 60px var(--red);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes flicker {
+    0%,96%,100% { opacity: 1; }
+    97% { opacity: 0.85; }
+    98% { opacity: 1; }
+    99% { opacity: 0.7; }
+  }
+
+  /* ── TRASH CAN EASTER EGG ── */
+  .trash-btn {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0.15;
+    transition: opacity 0.3s, transform 0.2s;
+    z-index: 9997;
+    background: none;
+    border: none;
+    color: var(--cream);
+  }
+
+  .trash-btn:hover { opacity: 0.7; transform: rotate(-10deg); }
+
+  /* ── PROGRESS BAR KORN STYLE ── */
+  .progress-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--grey);
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--dark-red), var(--red));
+    animation: progress-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes progress-pulse {
+    0%   { width: 0%; }
+    60%  { width: 100%; }
+    100% { width: 100%; opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .message-box { padding: 2rem 1.5rem; }
+    .song-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TRASH CAN (Easter Egg 3) -->
+<button class="trash-btn" id="trash-btn" title="🗑️" aria-label="trash">🗑️</button>
+
+<!-- KONAMI HINT -->
+<div id="konami-hint">↑↑↓↓←→←→BA</div>
+
+<!-- HELMET SECRET TEXT -->
+<div id="helmet-secret"> FOLLOW THE LEADER </div>
+
+<!-- EASTER EGG OVERLAY -->
+<div id="egg-overlay">
+  <div class="egg-title" id="egg-title">EASTER EGG UNLOCKED</div>
+  <div class="egg-text" id="egg-text">You found it.</div>
+  <button class="egg-close" onclick="closeEgg()">CLOSE ✕</button>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="bg-korn-text">KORN</div>
+
+  <!-- Blood drips -->
+  <div class="drip-container" id="drips"></div>
+
+  <div class="subtitle-tag">// HAPPY BIRTHDAY //</div>
+
+  <h1 class="main-name">
+    <span class="big-a" id="big-a" title="click me...">A</span>AKANKSHA
+  </h1>
+
+  <div class="hbd-line">A.K.A. Aakie &nbsp;·&nbsp; <span style="color:var(--cream)">Big A</span></div>
+
+  <div class="scroll-hint">▼ &nbsp; SCROLL DOWN &nbsp; ▼</div>
+</section>
+
+<!-- ══════════ GLITCH MIDDLE ══════════ -->
+<div class="glitch-wrap">
+  <div
+    class="glitch"
+    data-text="HAPPY BIRTHDAY"
+    id="glitch-main"
+    title="hover me"
+  >HAPPY BIRTHDAY</div>
+  <div style="margin-top:1rem; font-size:0.75rem; letter-spacing:0.3em; color:rgba(192,0,26,0.5);">
+    [ HOVER TO CORRUPT · CLICK TO CORRUPT HARDER ]
+  </div>
+</div>
+
+<!-- ══════════ SONG CARDS ══════════ -->
+<section id="songs">
+  <div class="section-header"> &nbsp; YOUR TRACKS &nbsp; </div>
+
+  <div class="song-grid">
+
+    <!-- LIES -->
+    <div class="song-card" id="card-lies">
+      <div class="song-number">01</div>
+      <div class="song-title">LIES</div>
+      <div class="song-album">Issues · 1999</div>
+      <div class="song-note">
+        The one that hits different every time.<br><br>
+        <em>"You told me lies, yeah yeah yeah..."</em><br><br>
+        Jonathan Davis screaming out everything you never could. A classic in the truest Korn way. raw, unfiltered, and absolutely relentless.
+      </div>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="song-bars" id="bars-lies"></div>
+    </div>
+
+    <!-- HELMET IN THE BUSH -->
+    <div class="song-card" id="card-helmet">
+      <div class="song-number">02</div>
+      <div class="song-title">HELMET<br>IN THE BUSH</div>
+      <div class="song-album">Untouchables · 2002</div>
+      <div class="song-note">
+        The deep cut that separates the real fans.<br><br>
+        <em>Untouchables</em> era Korn at their most atmospheric and heavy. If this is your pick, you've got taste that goes deeper than the surface.
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="animation-delay:1.2s"></div></div>
+      <div class="song-bars" id="bars-helmet"></div>
+    </div>
+
+    <!-- TRASH -->
+    <div class="song-card" id="card-trash">
+      <div class="song-number">03</div>
+      <div class="song-title">TRASH</div>
+      <div class="song-album">Life Is Peachy · 1996</div>
+      <div class="song-note">
+        Old-school raw. Before the polish, before the fame, just pure Korn energy straight from Bakersfield.<br><br>
+        <em>Life Is Peachy</em> is where they were still hungry. This track proves it.
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="animation-delay:0.6s"></div></div>
+      <div class="song-bars" id="bars-trash"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ CANDLES ══════════ -->
+<div style="text-align:center; padding: 2rem 2rem 0;">
+  <div style="font-family:'Metal Mania',cursive; font-size:1.2rem; color:var(--red); letter-spacing:0.3em; margin-bottom:1.5rem;">
+    [ BLOW OUT THE CANDLES ]
+  </div>
+  <div class="candles-row" id="candles-row"></div>
+  <div id="candle-msg" style="font-family:'Permanent Marker',cursive; font-size:1rem; color:rgba(212,201,168,0.4); margin-top:1rem; min-height:1.5rem;"></div>
+</div>
+
+<!-- ══════════ MESSAGE ══════════ -->
+<section id="message">
+  <div class="message-box">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="message-text">
+      Hey <span class="highlight">Aakie</span> 🤘<br><br>
+      The fact that your playlist has Korn in it makes you automatically cooler than most people on this planet.<br><br>
+      From <span class="highlight">Lies</span> to <span class="highlight">Helmet in the Bush</span> to <span class="highlight">Trash</span>  your taste is certified heavy and we respect it deeply.<br><br>
+      Hope your birthday hits as hard as a drop B guitar riff. 🎸<br><br>
+      Big A, have the biggest, loudest, most unhinged birthday possible. You deserve it. 
+    </div>
+
+    <div class="sig">— 🤘 WITH LOVE 🤘 —</div>
+  </div>
+</section>
+
+<!-- ══════════ SECRET LIES SECTION (Easter Egg 2) ══════════ -->
+<section id="lies-section">
+  <div class="lies-title">YOU FOUND THE LIES</div>
+  <div class="lies-text">
+    <span class="korn-ref">Jonathan Davis once said music is therapy.</span><br><br>
+    This page was built with all the care of a Korn guitar riff —<br>
+    every detail tuned to hit just right for <strong style="color:var(--cream)">Big A</strong>.<br><br>
+    <span class="korn-ref">Happy birthday from the bottom of the pit. 🤘</span>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <span class="korn-logo" id="footer-korn">KoЯn</span>
+  <span>MADE WITH 🖤 FOR AAKANKSHA</span><br><br>
+  <span style="color:rgba(192,0,26,0.15);">// PSST: THERE ARE 4 EASTER EGGS HIDDEN ON THIS PAGE //</span>
+</footer>
+
+<script>
+  // ── BLOOD DRIPS ──
+  const dripsEl = document.getElementById('drips');
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    d.className = 'drip';
+    const dur = 2 + Math.random() * 4;
+    const delay = Math.random() * 6;
+    const w = 3 + Math.random() * 7;
+    d.style.cssText = `
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+      width: ${w}px;
+      margin: 0 ${Math.random() * 40}px;
+    `;
+    dripsEl.appendChild(d);
+  }
+
+  // ── SOUND BARS ──
+  function makeBars(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = 0; i < 20; i++) {
+      const b = document.createElement('div');
+      b.className = 'bar';
+      const h = 4 + Math.random() * 26;
+      b.style.cssText = `--h:${h}px; animation-duration:${0.5 + Math.random() * 0.8}s; animation-delay:${Math.random() * 0.5}s;`;
+      el.appendChild(b);
+    }
+  }
+  makeBars('bars-lies');
+  makeBars('bars-helmet');
+  makeBars('bars-trash');
+
+  // ── CANDLES ──
+  const candleRow = document.getElementById('candles-row');
+  const candleMsg = document.getElementById('candle-msg');
+  let blown = 0;
+  for (let i = 0; i < 7; i++) {
+    const c = document.createElement('div');
+    c.className = 'candle';
+    c.innerHTML = `<div class="flame"></div><div class="candle-body"></div>`;
+    c.addEventListener('click', () => {
+      if (!c.classList.contains('blown')) {
+        c.classList.add('blown');
+        blown++;
+        if (blown === 7) {
+          candleMsg.textContent = '🎂 All blown out! Make a wish, Big A! 🎂';
+          candleMsg.style.color = 'var(--red)';
+          // EASTER EGG 4 — all candles blown
+          setTimeout(() => triggerEgg(
+            '🎂 WISH GRANTED 🎂',
+            'You blew them ALL out! Legend says whoever blows out all 7 candles gets exactly what they wished for... or at least a great Korn concert this year. 🤘 Happy Birthday Aakie!'
+          ), 800);
+        } else {
+          const msgs = ['🔥 One less...', '🔥🔥 Getting there...', '💨 Keep going...', '🎂 Almost...', '⚡ Two left!', '💀 One more!'];
+          candleMsg.textContent = msgs[blown - 1] || '';
+        }
+      }
+    });
+    candleRow.appendChild(c);
+  }
+
+  // ── CLICK SPARKS ──
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      const angle = (Math.PI * 2 / 6) * i + Math.random() * 0.5;
+      const dist = 30 + Math.random() * 40;
+      s.style.cssText = `
+        left:${e.clientX}px; top:${e.clientY}px;
+        --tx:${Math.cos(angle) * dist}px;
+        --ty:${Math.sin(angle) * dist}px;
+        animation-duration:${0.4 + Math.random() * 0.3}s;
+        width:${3 + Math.random() * 5}px;
+        height:${3 + Math.random() * 5}px;
+      `;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }
+  });
+
+  // ── EASTER EGG SYSTEM ──
+  function triggerEgg(title, text) {
+    document.getElementById('egg-title').textContent = title;
+    document.getElementById('egg-text').textContent = text;
+    document.getElementById('egg-overlay').classList.add('active');
+  }
+
+  function closeEgg() {
+    document.getElementById('egg-overlay').classList.remove('active');
+  }
+
+  // EASTER EGG 1 — Big A click (5 times)
+  let bigAClicks = 0;
+  document.getElementById('big-a').addEventListener('click', e => {
+    e.stopPropagation();
+    bigAClicks++;
+    if (bigAClicks === 5) {
+      bigAClicks = 0;
+      triggerEgg(
+        '👑 BIG A MODE 👑',
+        'You clicked "A" 5 times. The Big A energy is REAL. Aakie = Legend. This one\'s for you. 🤘'
+      );
+    }
+  });
+
+  // EASTER EGG 2 — Triple-click the LIES song card
+  let liesClicks = 0;
+  let liesTimer = null;
+  document.getElementById('card-lies').addEventListener('click', () => {
+    liesClicks++;
+    clearTimeout(liesTimer);
+    liesTimer = setTimeout(() => { liesClicks = 0; }, 600);
+    if (liesClicks >= 3) {
+      liesClicks = 0;
+      document.getElementById('lies-section').classList.add('revealed');
+      document.getElementById('lies-section').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // EASTER EGG 3 — Trash can button
+  document.getElementById('trash-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    triggerEgg(
+      '🗑️ TRASH 🗑️',
+      '"Trash" — Life Is Peachy, 1996. You found the hidden trash can. Korn didn\'t trash this track though. Neither did Aakie. Classic choice. 🤘'
+    );
+  });
+
+  // EASTER EGG SECRET — Helmet click on card
+  let helmetClicks = 0;
+  document.getElementById('card-helmet').addEventListener('click', () => {
+    helmetClicks++;
+    if (helmetClicks === 2) {
+      helmetClicks = 0;
+      const h = document.getElementById('helmet-secret');
+      h.style.opacity = '1';
+      h.style.pointerEvents = 'auto';
+      setTimeout(() => { h.style.opacity = '0'; }, 2500);
+    }
+  });
+
+  // Footer KoЯn clicks
+  let footerClicks = 0;
+  document.getElementById('footer-korn').addEventListener('click', e => {
+    e.stopPropagation();
+    footerClicks++;
+    if (footerClicks === 3) {
+      footerClicks = 0;
+      triggerEgg(
+        'KoЯn 🤘',
+        'Korn. Formed 1993 in Bakersfield, California. Jonathan Davis, James "Munky" Shaffer, Brian "Head" Welch, Reginald "Fieldy" Arvizu, Ray Luzier. The band that started nu-metal. And Aakie\'s faves. Happy Birthday 🖤'
+      );
+    }
+  });
+
+  // ── KONAMI CODE ──
+  const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let ki = 0;
+  document.addEventListener('keydown', e => {
+    if (e.key === konami[ki]) {
+      ki++;
+      document.getElementById('konami-hint').style.color = `rgba(192,0,26,${0.15 + ki * 0.08})`;
+      if (ki === konami.length) {
+        ki = 0;
+        document.getElementById('konami-hint').style.color = 'rgba(192,0,26,0.15)';
+        triggerEgg(
+          '⬆⬆⬇⬇⬅➡⬅➡🅱🅰',
+          'KONAMI CODE ACTIVATED. You absolute legend. This one\'s a secret salute from the pit to Big A — Aakie, you clearly know your way around easter eggs AND Korn discographies. 🤘 HAPPY BIRTHDAY.'
+        );
+      }
+    } else {
+      ki = 0;
+      document.getElementById('konami-hint').style.color = 'rgba(192,0,26,0.15)';
+    }
+  });
+
+  // ── GLITCH on click ──
+  document.getElementById('glitch-main').addEventListener('click', function() {
+    this.style.animation = 'none';
+    this.style.color = 'var(--red)';
+    setTimeout(() => {
+      this.style.color = 'var(--cream)';
+    }, 400);
+  });
+
+  // ── PARALLAX SUBTLE ──
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const bg = document.querySelector('#hero .bg-korn-text');
+    if (bg) bg.style.transform = `translateY(${y * 0.4}px)`;
+  });
+</script>
+</body>
+</html>
